@@ -8,17 +8,14 @@ use Illuminate\Support\Facades\Storage;
 
 class ProdutoController extends Controller
 {
-    /**
-     * Lista todos os produtos (READ)
-     */
+    
+    /*produtos*/
     public function index(Request $request)
     {
-        // Gerenciamento de cookie para última categoria acessada
         $ultimaCategoria = $request->cookie('ultima_categoria');
         
         $query = Produto::query();
         
-        // Filtrar por categoria se solicitado
         if ($request->has('categoria') && $request->categoria != '') {
             $query->where('categoria', $request->categoria);
             $ultimaCategoria = $request->categoria;
@@ -32,17 +29,13 @@ class ProdutoController extends Controller
             ->cookie('ultima_categoria', $ultimaCategoria, 60 * 24 * 30); // 30 dias
     }
 
-    /**
-     * Exibe o formulário de criação (CREATE - Formulário)
-     */
+
     public function create()
     {
         return view('produtos.create');
     }
 
-    /**
-     * Salva um novo produto (CREATE - Salvamento)
-     */
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -66,7 +59,6 @@ class ProdutoController extends Controller
             'imagem.max' => 'A imagem não pode ser maior que 2MB.',
         ]);
 
-        // Upload da imagem
         if ($request->hasFile('imagem')) {
             $imagemPath = $request->file('imagem')->store('produtos', 'public');
             $validated['imagem'] = $imagemPath;
@@ -79,25 +71,19 @@ class ProdutoController extends Controller
             ->with('success', 'Produto cadastrado com sucesso!');
     }
 
-    /**
-     * Exibe os detalhes de um produto (READ - Detalhes)
-     */
+ 
     public function show(Produto $produto)
     {
         return view('produtos.show', compact('produto'));
     }
 
-    /**
-     * Exibe o formulário de edição (UPDATE - Formulário)
-     */
+
     public function edit(Produto $produto)
     {
         return view('produtos.edit', compact('produto'));
     }
 
-    /**
-     * Atualiza um produto existente (UPDATE - Salvamento)
-     */
+
     public function update(Request $request, Produto $produto)
     {
         $validated = $request->validate([
@@ -120,9 +106,7 @@ class ProdutoController extends Controller
             'imagem.max' => 'A imagem não pode ser maior que 2MB.',
         ]);
 
-        // Upload da nova imagem (se fornecida)
         if ($request->hasFile('imagem')) {
-            // Deletar imagem antiga
             if ($produto->imagem) {
                 Storage::disk('public')->delete($produto->imagem);
             }
@@ -138,12 +122,9 @@ class ProdutoController extends Controller
             ->with('success', 'Produto atualizado com sucesso!');
     }
 
-    /**
-     * Remove um produto (DELETE)
-     */
+
     public function destroy(Produto $produto)
     {
-        // Deletar imagem do storage
         if ($produto->imagem) {
             Storage::disk('public')->delete($produto->imagem);
         }

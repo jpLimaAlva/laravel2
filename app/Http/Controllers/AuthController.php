@@ -9,9 +9,7 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    /**
-     * Exibe o formulário de login
-     */
+    //form de login
     public function showLogin()
     {
         if (Auth::check()) {
@@ -20,9 +18,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Processa o login
-     */
+   
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -42,9 +38,6 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    /**
-     * Realiza o logout
-     */
     public function logout(Request $request)
     {
         Auth::logout();
@@ -56,17 +49,13 @@ class AuthController extends Controller
             ->with('success', 'Logout realizado com sucesso!');
     }
 
-    /**
-     * Exibe o formulário de registro
-     */
+
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    /**
-     * Processa o registro
-     */
+
     public function register(Request $request)
     {
         $validated = $request->validate([

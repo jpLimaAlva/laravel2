@@ -10,7 +10,6 @@
     </a>
 </div>
 
-<!-- Filtro por categoria -->
 <div class="card mb-4">
     <div class="card-body">
         <form method="GET" action="{{ route('produtos.index') }}" class="row g-3">
@@ -45,7 +44,6 @@
     </div>
 </div>
 
-<!-- Grid de Produtos -->
 @if($produtos->count() > 0)
     <div class="row g-4">
         @foreach($produtos as $produto)
@@ -116,7 +114,6 @@
         @endforeach
     </div>
 
-    <!-- Paginação -->
     <div class="mt-4">
         {{ $produtos->links() }}
     </div>

@@ -16,14 +16,14 @@
             --bg-color: #f8f9fa;
             --text-color: #212529;
             --card-bg: #ffffff;
-            --navbar-bg: #343a40;
+            --navbar-bg: #343a42;
         }
 
         body.dark-mode {
             --bg-color: #212529;
             --text-color: #f8f9fa;
-            --card-bg: #343a40;
-            --navbar-bg: #1a1d20;
+            --card-bg: #343a42;
+            --navbar-bg: #1a1d25;
         }
 
         body {
@@ -81,11 +81,11 @@
     @stack('styles')
 </head>
 <body>
-    <!-- Navbar -->
+/* Navbar */
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="{{ route('produtos.index') }}">
-                <i class="fas fa-shopping-cart"></i> Sistema de Produtos
+                <i class="fas fa-shopping-cart"></i> Produtos
             </a>
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -131,7 +131,6 @@
         </div>
     </nav>
 
-    <!-- Mensagens de sucesso/erro -->
     <div class="container mt-3">
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -159,26 +158,21 @@
         @endif
     </div>
 
-    <!-- Conteúdo Principal -->
     <main class="container my-4">
         @yield('content')
     </main>
 
-    <!-- Footer -->
     <footer class="footer mt-auto">
         <div class="container text-center">
             <p class="mb-0">
-                © 2025 Sistema de Produtos - Trabalho Final Tópicos Especiais I
+                CRUD - Trabalho Tópicos Especiais 
             </p>
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- Script para gerenciar tema escuro (usando cookie) -->
     <script>
-        // Carregar tema do cookie ao iniciar
         document.addEventListener('DOMContentLoaded', function() {
             const theme = getCookie('theme');
             if (theme === 'dark') {
@@ -223,6 +217,5 @@
         }
     </script>
 
-    @stack('scripts')
 </body>
 </html>

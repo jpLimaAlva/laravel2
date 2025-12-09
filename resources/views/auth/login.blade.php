@@ -10,7 +10,7 @@
                 <div class="text-center mb-4">
                     <i class="fas fa-shopping-cart fa-3x text-primary mb-3"></i>
                     <h3>Sistema de Produtos</h3>
-                    <p class="text-muted">Faça login para continuar</p>
+                    <p class="text-muted">Faça login</p>
                 </div>
 
                 <form method="POST" action="{{ route('login') }}">
@@ -75,16 +75,16 @@
                     <p class="mb-0">
                         Não tem uma conta? 
                         <a href="{{ route('register') }}" class="text-decoration-none">
-                            Registre-se aqui
-                        </a>
+                            Criar Conta
+                    </a>
                     </p>
                 </div>
 
                 <div class="alert alert-info mt-4 mb-0" role="alert">
                     <small>
-                        <strong>Credenciais de teste:</strong><br>
-                        E-mail: admin@example.com<br>
-                        Senha: password
+                        <strong>Credenciais:</strong><br>
+                        E-mail: admin@gmail.com<br>
+                        Senha: senha
                     </small>
                 </div>
             </div>

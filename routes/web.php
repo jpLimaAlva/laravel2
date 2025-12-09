@@ -10,7 +10,6 @@ use App\Http\Controllers\ProdutoController;
 |--------------------------------------------------------------------------
 */
 
-// Rota principal redireciona para login ou produtos
 Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('produtos.index');
@@ -18,7 +17,6 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Rotas de Autenticação
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -28,7 +26,6 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Rotas de Produtos (protegidas por autenticação)
 Route::middleware('auth')->group(function () {
     Route::resource('produtos', ProdutoController::class);
 });

@@ -20,7 +20,7 @@
                     <div class="row">
                         <div class="col-md-8 mb-3">
                             <label for="nome" class="form-label">
-                                <i class="fas fa-tag"></i> Nome do Produto *
+                                <i class="fas fa-tag"></i> Nome do Produto 
                             </label>
                             <input 
                                 type="text" 
@@ -37,7 +37,7 @@
 
                         <div class="col-md-4 mb-3">
                             <label for="preco" class="form-label">
-                                <i class="fas fa-dollar-sign"></i> Preço (R$) *
+                                <i class="fas fa-dollar-sign"></i> Preço
                             </label>
                             <input 
                                 type="number" 
@@ -56,7 +56,7 @@
 
                     <div class="mb-3">
                         <label for="descricao" class="form-label">
-                            <i class="fas fa-align-left"></i> Descrição *
+                            <i class="fas fa-align-left"></i> Descrição
                         </label>
                         <textarea 
                             class="form-control @error('descricao') is-invalid @enderror" 
@@ -73,7 +73,7 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label for="categoria" class="form-label">
-                                <i class="fas fa-folder"></i> Categoria *
+                                <i class="fas fa-folder"></i> Categoria
                             </label>
                             <select 
                                 class="form-select @error('categoria') is-invalid @enderror" 
@@ -134,7 +134,7 @@
 
                     <div class="mb-3">
                         <label for="imagem" class="form-label">
-                            <i class="fas fa-image"></i> Nova Imagem (opcional - PNG ou JPG)
+                            <i class="fas fa-image"></i> Upload Imagem
                         </label>
                         <input 
                             type="file" 
@@ -150,8 +150,7 @@
                         @error('imagem')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        
-                        <!-- Preview da nova imagem -->
+                    
                         <div id="imagePreview" class="mt-3" style="display: none;">
                             <p class="text-muted mb-2">Preview da nova imagem:</p>
                             <img id="preview" src="" alt="Preview" class="img-thumbnail" style="max-height: 200px;">
@@ -174,7 +173,7 @@
 
         <div class="alert alert-info mt-3" role="alert">
             <i class="fas fa-info-circle"></i> 
-            <strong>Dica:</strong> Os campos marcados com * são obrigatórios.
+            <strong>Dica:</strong> Preencha os campos obrigatórios
         </div>
     </div>
 </div>
